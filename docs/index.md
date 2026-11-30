@@ -1,35 +1,81 @@
 # How stopword removal changes an arXiv abstract
 
-Web Mining and Applied NLP · Module 6 · James Webb (`jrwebb7`) · November 2026
+James Webb (`jrwebb7`) · Web Mining and Applied NLP · November 2026
 
-## Question
+I wanted to see which terms move into or out of the top 15 when spaCy stopwords
+are removed from the abstract of *Attention Is All You Need*. The same abstract
+that I used for sentence-level analysis in
+[Module 5](https://github.com/jrwebb7/nlp-05-web-documents-custom) let me test one
+cleaning decision while keeping the source text fixed.
 
-Which terms rise or fall in the frequency ranking when spaCy stopwords are
-removed from the abstract of *Attention Is All You Need*?
+## Data and method
 
-I worked with this same abstract in [Module 5](https://github.com/jrwebb7/nlp-05-web-documents-custom).
-That project extracted the text and calculated sentence-level measures. In
-Module 6, I plan to use the abstract to compare vocabulary under two cleaning
-settings.
+The pipeline retrieved the HTML for
+[*Attention Is All You Need*, arXiv version 7](https://arxiv.org/abs/1706.03762v7)
+and saved a local copy. BeautifulSoup verified the title, authors, abstract,
+subject header, and submission information. The analysis used the abstract
+text alone. The source page listed eight authors, and the abstract contained
+166 whitespace-delimited words.
 
-## Comparison plan
+The Extract, Validate, Transform, Analyze, Load (EVTAL) workflow processed
+one HTML snapshot. Both conditions lowercased the text and used spaCy's
+English tokenizer to exclude punctuation and whitespace. The second condition
+also removed tokens marked as stopwords by spaCy. The tokenizer can split
+a hyphenated expression such as `encoder-decoder` into multiple tokens, so
+the token count can exceed the raw whitespace count.
 
-Run the Extract, Validate, Transform, Analyze, Load (EVTAL) pipeline twice on
-the [same arXiv abstract](https://arxiv.org/abs/1706.03762). Use the same HTML
-extraction, tokenizer, lowercasing, and punctuation rules in both runs. Retain
-spaCy stopwords in one run and remove them in the other. Compare the top 15
-token counts, total tokens, unique tokens, and the type–token ratio. Use ranked
-bar charts for counts and a word cloud to scan prominent terms.
+Python's `Counter` tallied exact token frequencies. The top 15 terms in each
+chart are ranked by count, with alphabetical ordering for ties. Pandas wrote
+the summary metrics and exact counts to CSV. Matplotlib drew the bar charts
+on the same count scale. WordCloud used the filtered counts from the pipeline
+directly.
 
-The baseline pipeline comes from [Denise Case's example](https://github.com/denisecase/nlp-06-nlp-pipeline)
-and uses a different abstract, *Agents of Chaos*. The custom comparison will
-use the selected paper in the next workflow.
+## Results
 
-## Project links
+| Metric | Stopwords kept | Stopwords removed |
+| --- | ---: | ---: |
+| Total tokens | 175 | 104 |
+| Distinct tokens | 113 | 79 |
+| Type–token ratio | 0.6457 | 0.7596 |
 
-- [Custom repository](https://github.com/jrwebb7/nlp-06-nlp-pipeline-custom)
-- [Baseline pipeline in the custom repo](https://github.com/jrwebb7/nlp-06-nlp-pipeline-custom/blob/main/src/nlp/pipeline_web_html.py)
-- [Project instructions](project-instructions.md)
-- [Glossary](glossary.md)
-- [NLP evolution](nlp-evolution.md)
+![Two ranked bar charts show that the most frequent term changes from the at 12 occurrences to models at four. Attention appears twice and is shown in the filtered top 15.](images/attention-token-frequencies.png)
+
+With stopwords kept, **the** appeared 12 times and **on** and **to** appeared six
+times each. After filtering, **models** led with four occurrences. **Training**,
+**translation**, and **bleu** each appeared three times. **Attention**, **encoder**,
+and **decoder** each appeared twice in both token sets and entered the top 15
+after filtering. The frequency chart makes it easier to see vocabulary about
+model architecture and translation.
+
+![Word cloud for the filtered abstract, with models, training, translation, and bleu among the prominent terms.](images/attention-word-cloud.png)
+
+## Interpretation and limitations
+
+Filtering removed 71 tokens and 34 distinct terms. The type–token ratio rose
+because the total token count fell faster than the distinct count. The result
+shows that repeated stopwords contributed to the lower ratio in the first
+condition.
+
+Filtering also removed **less**, which the abstract used when describing
+training time. That illustrates why I would keep the original sentences for
+closer reading. This comparison covers one short abstract, and token counts
+cannot determine a term's meaning in context. Terms tied at the 15th position
+also depend on the ordering rule. A follow-up could compare document frequency
+across several abstracts and read the sentences around their recurring terms.
+
+## Reproduce and inspect
+
+Run the comparison from the repository root after setting up the environment.
+
+```bash
+uv sync --locked
+uv run --locked python -m nlp.pipeline_web_html_custom
+```
+
+- [Download the stopword metrics CSV](data/stopword-metrics.csv)
+- [Download the exact token counts CSV](data/token-frequencies.csv)
+- [Original pipeline and baseline results](baseline.md)
+- [20-to-15-term chart experiment](chart-experiment.md)
+- [GitHub repository and setup instructions](https://github.com/jrwebb7/nlp-06-nlp-pipeline-custom)
+- [Denise Case's Module 6 example](https://github.com/denisecase/nlp-06-nlp-pipeline)
 - [Professional Python Workflow Guide](https://denisecase.github.io/pro-analytics-02/)
