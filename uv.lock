@@ -13,7 +13,7 @@ exclude-newer-span = "P7D"
 
 [options.exclude-newer-package]
 datafun-toolkit = false
-nlp = false
+nlp-06-nlp-pipeline-custom = false
 
 [[package]]
 name = "annotated-doc"
@@ -964,7 +964,7 @@ wheels = [
 ]
 
 [[package]]
-name = "nlp"
+name = "nlp-06-nlp-pipeline-custom"
 version = "0.1.0"
 source = { editable = "." }
 default-groups = "all"

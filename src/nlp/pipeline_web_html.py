@@ -1,5 +1,7 @@
 """src/nlp/pipeline_web_html.py - Module 6 Script.
 
+Project copy maintained by James Webb (jrwebb7), 2026-11.
+
 NO EDITS REQUIRED IN THIS FILE (if the paths have not changed.)
 
 Purpose

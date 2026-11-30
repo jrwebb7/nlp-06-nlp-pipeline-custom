@@ -1,4 +1,7 @@
-"""Offline smoke test for the web-document NLP pipeline stages."""
+"""Offline smoke test for the web-document NLP pipeline stages.
+
+Project copy maintained by James Webb (jrwebb7), 2026-11.
+"""
 
 import logging
 from types import SimpleNamespace

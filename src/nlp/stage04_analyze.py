@@ -1,5 +1,7 @@
 """stage04_analyze.py.
 
+Project copy maintained by James Webb (jrwebb7), 2026-11.
+
 (MODIFY YOUR VERSION OF THIS FILE)
 
 Source: analysis-ready Pandas DataFrame (from Transform stage)

@@ -1,5 +1,7 @@
 """stage03_transform.py.
 
+Project copy maintained by James Webb (jrwebb7), 2026-11.
+
 (EDIT YOUR VERSION OF THIS FILE)
 
 Source: validated BeautifulSoup object

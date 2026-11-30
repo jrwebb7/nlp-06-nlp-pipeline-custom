@@ -1,129 +1,35 @@
-# Web Mining and Applied NLP Project Report
+# How stopword removal changes an arXiv abstract
 
-Web Mining and Applied NLP | Project 06 | Example Report
+Web Mining and Applied NLP · Module 6 · James Webb (`jrwebb7`) · November 2026
 
-## Overview
+## Question
 
-This project introduces a complete
-natural language processing pipeline
-for analyzing text extracted from web documents.
+Which terms rise or fall in the frequency ranking when spaCy stopwords are
+removed from the abstract of *Attention Is All You Need*?
 
-The objective is to acquire HTML,
-validate document structure,
-extract and clean text,
-engineer NLP features,
-analyze vocabulary patterns,
-and persist the results.
+I worked with this same abstract in [Module 5](https://github.com/jrwebb7/nlp-05-web-documents-custom).
+That project extracted the text and calculated sentence-level measures. In
+Module 6, I plan to use the abstract to compare vocabulary under two cleaning
+settings.
 
-The project extends the earlier EVTL architecture
-by introducing an explicit Analyze stage.
+## Comparison plan
 
-The resulting architecture is
-Extract, Validate, Transform, Analyze, Load (EVTAL).
+Run the Extract, Validate, Transform, Analyze, Load (EVTAL) pipeline twice on
+the [same arXiv abstract](https://arxiv.org/abs/1706.03762). Use the same HTML
+extraction, tokenizer, lowercasing, and punctuation rules in both runs. Retain
+spaCy stopwords in one run and remove them in the other. Compare the top 15
+token counts, total tokens, unique tokens, and the type–token ratio. Use ranked
+bar charts for counts and a word cloud to scan prominent terms.
 
-## Tools and Methods
+The baseline pipeline comes from [Denise Case's example](https://github.com/denisecase/nlp-06-nlp-pipeline)
+and uses a different abstract, *Agents of Chaos*. The custom comparison will
+use the selected paper in the next workflow.
 
-The project uses:
+## Project links
 
-- Python for pipeline orchestration and processing.
-- Requests for retrieving HTML documents.
-- BeautifulSoup for parsing and extracting HTML content.
-- spaCy for tokenization and linguistic text processing.
-- Pandas for structured data transformation.
-- Token counts and type-token ratios for describing vocabulary.
-- Matplotlib for token frequency visualizations.
-- WordCloud for visual exploration of vocabulary.
-- CSV for persistent output.
-- Logging for execution records.
-- Ruff, ty, and pytest for code verification.
-- Zensical and GitHub Pages for published documentation.
-
-The example retrieves an academic paper's
-abstract page from arXiv.
-
-The pipeline implements five stages:
-
-- **Extract** - retrieve HTML and preserve the raw document.
-- **Validate** - verify the expected HTML structure.
-- **Transform** - extract metadata, clean text, and engineer NLP features.
-- **Analyze** - compute token frequencies and create visualizations.
-- **Load** - save the processed dataset to a CSV file.
-
-The Transform stage uses spaCy
-with the `en_core_web_sm` English language model.
-
-The example calculates token counts,
-unique token counts, type-token ratios,
-and other derived text features.
-
-The Analyze stage produces a token frequency chart
-and a word cloud.
-
-## Verification
-
-A successful execution displays:
-
-    Pipeline executed successfully!
-
-The pipeline records execution details in a project log.
-
-The following artifacts are created:
-
-- `data/raw/case_raw.html` - original HTML document.
-- `data/processed/case_processed.csv` - processed NLP dataset.
-- `data/processed/case_top_tokens.png` - token frequency chart.
-- `data/processed/case_wordcloud.png` - word cloud visualization.
-
-These results demonstrate that the pipeline can
-acquire, validate, transform, analyze,
-and persist web text data.
-
-Automated tests provide additional verification
-of the pipeline's expected behavior.
-
-## Interpretation
-
-Natural language processing requires
-more than extracting text from documents.
-
-Text must be represented in ways
-that support meaningful analysis.
-
-Token frequencies describe recurring vocabulary,
-while unique token counts and type-token ratios
-provide measures of vocabulary diversity.
-
-Visualizations help reveal dominant terms
-and suggest questions for further investigation.
-
-Preprocessing decisions affect these results.
-Removing punctuation, normalizing text,
-and filtering stopwords may reduce noise,
-but can also remove meaningful linguistic information.
-
-These techniques remain relevant
-for inspectable NLP workflows,
-even as modern language models provide
-additional approaches to language understanding.
-
-## Documentation Index
-
-- **Home** - this landing page
-- [**Project Instructions**](project-instructions.md)
-- [**Glossary**](glossary.md)
-- [**NLP Evolution**](nlp-evolution.md)
-
-## Project Links
-
-- [GitHub Repository](https://github.com/denisecase/nlp-06-nlp-pipeline)
-- [Example Pipeline](https://github.com/denisecase/nlp-06-nlp-pipeline/blob/main/src/nlp/pipeline_web_html.py)
-- [Example Configuration](https://github.com/denisecase/nlp-06-nlp-pipeline/blob/main/src/nlp/config.py)
-- [Transform Stage](https://github.com/denisecase/nlp-06-nlp-pipeline/blob/main/src/nlp/stage03_transform.py)
-- [Analyze Stage](https://github.com/denisecase/nlp-06-nlp-pipeline/blob/main/src/nlp/stage04_analyze.py)
-
-## Project Resources
-
-- [Project Instructions](project-instructions.md)
-- [NLP Evolution](nlp-evolution.md)
-- [Professional Python Guide](https://denisecase.github.io/pro-analytics-02/)
-- [Professional Python Project Explainer](https://pup-pack.github.io/professional-python-project-explainer/)
+- [Custom repository](https://github.com/jrwebb7/nlp-06-nlp-pipeline-custom)
+- [Baseline pipeline in the custom repo](https://github.com/jrwebb7/nlp-06-nlp-pipeline-custom/blob/main/src/nlp/pipeline_web_html.py)
+- [Project instructions](project-instructions.md)
+- [Glossary](glossary.md)
+- [NLP evolution](nlp-evolution.md)
+- [Professional Python Workflow Guide](https://denisecase.github.io/pro-analytics-02/)

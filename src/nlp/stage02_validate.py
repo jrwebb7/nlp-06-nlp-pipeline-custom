@@ -1,5 +1,7 @@
 """src/nlp/stage02_validate.py - Validate Stage.
 
+Project copy maintained by James Webb (jrwebb7), 2026-11.
+
 (EDIT YOUR VERSION OF THIS FILE)
 
 Source: Raw HTML string

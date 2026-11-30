@@ -1,5 +1,7 @@
 """NLP package.
 
+Project copy maintained by James Webb (jrwebb7), 2026-11.
+
 This file can be left empty; it just has to exist.
 
 By adding a file named __init__.py to a folder,

@@ -1,8 +1,10 @@
 """src/nlp/config.py - Module Configuration.
 
+Project copy maintained by James Webb (jrwebb7), 2026-11.
+
 (MODIFY YOUR VERSION OF THIS FILE)
 
-Stores configuration values for the web document EVTL pipeline.
+Stores configuration values for the web document EVTAL pipeline.
 Source: arXiv abstract page for "Agents of Chaos" (2602.20021)
 
 Purpose
