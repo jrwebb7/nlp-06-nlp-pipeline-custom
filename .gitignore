@@ -367,3 +367,6 @@ docs/assets/data/view-analytics.json
 docs/assets/data/guide-context.json
 # marimo WASM export; built at deploy time, not committed
 docs/app/
+
+# Rebuilt by the Module 6 experiment and custom pipeline.
+/data/generated/
