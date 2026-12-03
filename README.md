@@ -16,25 +16,33 @@ retains.
 
 Install [Git](https://git-scm.com/downloads) and
 [uv](https://docs.astral.sh/uv/getting-started/installation/). From a terminal,
-clone the repository and set up the locked Python 3.14 environment.
+clone the repository and run the stopword comparison. If you already cloned
+it, open the repository root and start with `uv python install`. The
+comparison downloads the version 7 arXiv page and needs an internet connection.
 
 ```bash
 git clone https://github.com/jrwebb7/nlp-06-nlp-pipeline-custom.git
 cd nlp-06-nlp-pipeline-custom
+uv python install
 uv sync --locked
+uv run --locked python -m nlp.pipeline_web_html_custom
 ```
 
-From the repository root, run any of the three workflows. Each fetches an
-arXiv abstract and requires an internet connection.
+Look for `Comparison complete` in the terminal. In `data/generated/attention/`,
+open `stopword-metrics.csv` to check the token counts of 175 and 104. The
+`attention-token-frequencies.png` chart shows both top-15 rankings, and
+`token-frequencies.csv` lets you check that **attention** appears twice under
+both cleaning settings. The folder also contains the source HTML and the
+filtered word cloud.
+
+The [original pipeline](docs/baseline.md) and
+[chart experiment](docs/chart-experiment.md) use a different abstract. Run
+either from the repository root if you want to reproduce those results.
 
 | Workflow | Command | Output |
 | --- | --- | --- |
-| [Original pipeline](docs/baseline.md) | `uv run --locked python -m nlp.pipeline_web_html` | HTML, CSV, top-20 chart, and word cloud in `data/raw/` and `data/processed/` |
-| [Chart experiment](docs/chart-experiment.md) | `uv run --locked python -m nlp.chart_experiment` | Outputs for the same source with a top-15 chart in `data/generated/chart-experiment/` |
-| [Stopword comparison](docs/index.md) | `uv run --locked python -m nlp.pipeline_web_html_custom` | Source HTML, both CSVs, the comparison chart, and the word cloud in `data/generated/attention/` |
-
-The comparison uses two cleaning conditions on the same HTML snapshot. The
-project preserves the example modules so all three runs remain available.
+| Original pipeline | `uv run --locked python -m nlp.pipeline_web_html` | HTML, CSV, top-20 chart, and word cloud in `data/raw/` and `data/processed/` |
+| Chart experiment | `uv run --locked python -m nlp.chart_experiment` | Top-15 chart and pipeline outputs in `data/generated/chart-experiment/` |
 
 ## Results
 
@@ -42,6 +50,7 @@ project preserves the example modules so all three runs remain available.
 - [Exact token frequencies CSV](docs/data/token-frequencies.csv)
 - [Top 15 token comparison](docs/images/attention-token-frequencies.png)
 - [Word cloud after stopword removal](docs/images/attention-word-cloud.png)
+- [Methods and interpretation](docs/index.md)
 
 ## Verify the project
 

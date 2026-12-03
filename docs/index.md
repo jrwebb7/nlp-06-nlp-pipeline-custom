@@ -8,6 +8,8 @@ that I used for sentence-level analysis in
 [Module 5](https://github.com/jrwebb7/nlp-05-web-documents-custom) let me test one
 cleaning decision while keeping the source text fixed.
 
+[Reproduce the comparison and check your outputs](#reproduce-and-inspect).
+
 ## Data and method
 
 The pipeline retrieved the HTML for
@@ -65,12 +67,21 @@ across several abstracts and read the sentences around their recurring terms.
 
 ## Reproduce and inspect
 
-Run the comparison from the repository root after setting up the environment.
+From the repository root, create the Python 3.14 environment using the
+committed lockfile and run the custom comparison. The command needs access to
+arXiv to fetch the source page.
 
 ```bash
+uv python install
 uv sync --locked
 uv run --locked python -m nlp.pipeline_web_html_custom
 ```
+
+Once the terminal reports `Comparison complete`, open
+`data/generated/attention/stopword-metrics.csv` and confirm that the two rows
+show 175 and 104 total tokens. Then compare the bar chart with the exact
+frequency CSV in the same folder. **Attention** counts twice in both settings,
+and removing stopwords places it in the filtered top 15.
 
 - [Download the stopword metrics CSV](data/stopword-metrics.csv)
 - [Download the exact token counts CSV](data/token-frequencies.csv)
